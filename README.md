@@ -1,11 +1,11 @@
-# Uniswap v4 Core
+# Valeris v3 Core
 
-[![Lint](https://github.com/Uniswap/v4-core/actions/workflows/lint.yml/badge.svg)](https://github.com/Uniswap/v4-core/actions/workflows/lint.yml)
-[![Tests](https://github.com/Uniswap/v4-core/actions/workflows/tests-merge.yml/badge.svg)](https://github.com/Uniswap/v4-core/actions/workflows/tests-merge.yml)
+[![Lint](https://github.com/Valeris/v3-core/actions/workflows/lint.yml/badge.svg)](https://github.com/Valeris/v3-core/actions/workflows/lint.yml)
+[![Tests](https://github.com/Valeris/v3-core/actions/workflows/tests-merge.yml/badge.svg)](https://github.com/Valeris/v3-core/actions/workflows/tests-merge.yml)
 
-Uniswap v4 is a new automated market maker protocol that provides extensible and customizable pools. `v4-core` hosts the core pool logic for creating pools and executing pool actions like swapping and providing liquidity.
+Valeris v3 is a new automated market maker protocol that provides extensible and customizable pools. `v3-core` hosts the core pool logic for creating pools and executing pool actions like swapping and providing liquidity.
 
-The contracts in this repo are in early stages - we are releasing the draft code now so that v4 can be built in public, with open feedback and meaningful community contribution. We expect this will be a months-long process, and we appreciate any kind of contribution, no matter how small.
+The contracts in this repo are in early stages - we are releasing the draft code now so that v3 can be built in public, with open feedback and meaningful community contribution. We expect this will be a months-long process, and we appreciate any kind of contribution, no matter how small.
 
 ## Contributing
 
@@ -13,11 +13,11 @@ If you’re interested in contributing please see our [contribution guidelines](
 
 ## Whitepaper
 
-A more detailed description of Uniswap v4 Core can be found in the draft of the [Uniswap v4 Core Whitepaper](./docs/whitepaper/whitepaper-v4.pdf).
+A more detailed description of Valeris v3 Core can be found in the draft of the [Valeris v3 Core Whitepaper](./docs/whitepaper/whitepaper-v3.pdf).
 
 ## Architecture
 
-`v4-core` uses a singleton-style architecture, where all pool state is managed in the `PoolManager.sol` contract. Pool actions can be taken after an initial call to `unlock`. Integrators implement the `unlockCallback` and proceed with any of the following actions on the pools:
+`v3-core` uses a singleton-style architecture, where all pool state is managed in the `PoolManager.sol` contract. Pool actions can be taken after an initial call to `unlock`. Integrators implement the `unlockCallback` and proceed with any of the following actions on the pools:
 
 - `swap`
 - `modifyLiquidity`
@@ -43,9 +43,9 @@ The callback logic, may be updated by the hooks dependent on their implementatio
 
 ## Repository Structure
 
-All contracts are held within the `v4-core/src` folder.
+All contracts are held within the `v3-core/src` folder.
 
-Note that helper contracts used by tests are held in the `v4-core/src/test` subfolder within the `src` folder. Any new test helper contracts should be added here, but all foundry tests are in the `v4-core/test` folder.
+Note that helper contracts used by tests are held in the `v3-core/src/test` subfolder within the `src` folder. Any new test helper contracts should be added here, but all foundry tests are in the `v3-core/test` folder.
 
 ```markdown
 src/
@@ -70,15 +70,15 @@ test/
 To utilize the contracts and deploy to a local testnet, you can install the code in your repo with forge:
 
 ```markdown
-forge install https://github.com/Uniswap/v4-core
+forge install https://github.com/Valeris/v3-core
 ```
 
 To integrate with the contracts, the interfaces are available to use:
 
 ```solidity
 
-import {IPoolManager} from 'v4-core/contracts/interfaces/IPoolManager.sol';
-import {IUnlockCallback} from 'v4-core/contracts/interfaces/callback/IUnlockCallback.sol';
+import {IPoolManager} from 'v3-core/contracts/interfaces/IPoolManager.sol';
+import {IUnlockCallback} from 'v3-core/contracts/interfaces/callback/IUnlockCallback.sol';
 
 contract MyContract is IUnlockCallback {
     IPoolManager poolManager;
@@ -101,4 +101,4 @@ error Unauthorized();
 
 ## License
 
-Uniswap V4 Core is licensed under the Business Source License 1.1 (`BUSL-1.1`), see [BUSL_LICENSE](https://github.com/Uniswap/v4-core/blob/main/licenses/BUSL_LICENSE), and the MIT License (`MIT`), see [MIT_LICENSE](https://github.com/Uniswap/v4-core/blob/main/licenses/MIT_LICENSE). Each file in Uniswap V4 Core states the applicable license type in the header.
+Valeris V3 Core is licensed under the Business Source License 1.1 (`BUSL-1.1`), see [BUSL_LICENSE](https://github.com/Valeris/v3-core/blob/main/licenses/BUSL_LICENSE), and the MIT License (`MIT`), see [MIT_LICENSE](https://github.com/Valeris/v3-core/blob/main/licenses/MIT_LICENSE). Each file in Valeris V3 Core states the applicable license type in the header.
